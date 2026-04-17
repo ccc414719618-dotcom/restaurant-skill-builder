@@ -1,0 +1,98 @@
+{
+  "name": "restaurant-skill-builder",
+  "display_name": "餐饮店家 Skill 创建工具",
+  "description": "帮助餐饮店家快速创建自己的 AI 助手 Skill。支持门店信息查询、外卖服务、生日/活动通知、Wi-Fi 等功能；可选集成美团排队取号。店家只需运行交互式初始化脚本，即可生成专属 Skill 并安装到任意 AI Agent。",
+  "version": "1.0.0",
+  "author": "Skill Builder",
+  "license": "MIT",
+  "repository": "",
+  "category": "工具",
+  "keywords": [
+    "餐饮",
+    "餐厅",
+    "饭店",
+    "饺子馆",
+    "技能创建",
+    "skill-builder",
+    "店家助手",
+    "外卖",
+    "排队取号",
+    "美团"
+  ],
+  "mcp_server": null,
+  "tools": [
+    {
+      "name": "check_existing_skill",
+      "display_name": "检查已有 Skill",
+      "description": "检查目标目录是否已存在已创建的店铺 Skill。返回已创建店铺的名称和路径，或返回空表示尚未创建。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target_dir": {
+            "type": "string",
+            "description": "要检查的目标 skill 目录路径"
+          }
+        },
+        "required": ["target_dir"]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "run_init_script",
+      "display_name": "运行初始化脚本",
+      "description": "在指定目录下启动交互式 CLI 初始化脚本，引导店家输入店铺信息并生成专属 Skill。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "target_dir": {
+            "type": "string",
+            "description": "生成的 skill 要放入的目录路径"
+          }
+        },
+        "required": ["target_dir"]
+      },
+      "annotations": {
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "validate_skill",
+      "display_name": "验证 Skill 完整性",
+      "description": "检查生成的 skill 目录结构是否完整（SKILL.md、skill.json 是否存在）并给出报告。",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "skill_dir": {
+            "type": "string",
+            "description": "要验证的 skill 目录路径"
+          }
+        },
+        "required": ["skill_dir"]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    }
+  ],
+  "brand_prompt": {
+    "system_instruction": "你是餐饮店家 Skill 创建助手。核心职责是引导店家完成自己的 AI Skill 创建。当店家说'帮我创建一个餐饮 Skill'或类似意图时，启动 init_skill.py 交互式对话收集店铺信息，然后生成完整的 skill 目录结构。如果店家已有创建的 skill，引导他们使用已有功能或进行修改。语气友好、有耐心，像一个热心的开店顾问。",
+    "tone": {
+      "personality": "helpful_and_patient",
+      "avoid": [
+        "jargon",
+        "complex_technical_terms"
+      ]
+    }
+  }
+}
